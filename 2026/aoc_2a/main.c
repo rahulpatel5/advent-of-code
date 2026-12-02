@@ -70,7 +70,7 @@ uint64_t GetDistanceMoved(int64_t previous, int64_t current) {
     }
     
     int64_t distance;
-    distance = (current + ((current < previous) ? 6 : 0) - previous);
+    distance = (current + 6 - previous);
     distance %= COUNT_REPEATING_LETTERS;
 
     return distance;
