@@ -43,7 +43,7 @@ int main(int argc, char* argv[])
     }
     fclose(file);
 
-    qsort(id_array, index - 1, sizeof(int64_t), ascending_order);
+    qsort(id_array, index, sizeof(int64_t), ascending_order);
     size_t count_unique = CountUnique(id_array, index);
     int64_t* unique_ids = calloc(count_unique, sizeof(int64_t));
     int64_t* id_counts = calloc(count_unique, sizeof(int64_t));
