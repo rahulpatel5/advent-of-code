@@ -6,10 +6,16 @@
 #include "../../shared/c_utils.h"
 
 /*
+FOR each line:
+    READ number
+FOR number array:
+    SORT array
+    COUNT instances of each unique number
+RETURN product of 3 most common numbers
 */
 
-void SortIdArrays(uint64_t* unique_ids, uint64_t* counts, size_t array_length);
-size_t CountUnique(uint64_t* array, size_t array_length);
+void SortIdArrays(int64_t* unique_ids, int64_t* counts, size_t array_length);
+size_t CountUnique(int64_t* array, size_t array_length);
 
 int main(int argc, char* argv[])
 {
@@ -27,19 +33,20 @@ int main(int argc, char* argv[])
 
     const uint16_t buffer_length = 256;
     char buffer[buffer_length];
-    uint64_t* id_array;
+    size_t lines = CountLines(file);
+    int64_t id_array[lines - 1];
     size_t index = 0;
     while (fgets(buffer, buffer_length, file)) {
         buffer[strcspn(buffer, "\n")] = 0;
         int64_t number = GetNumber(buffer, 10);
-        id_array[index++] = (uint64_t)number;
+        id_array[index++] = number;
     }
     fclose(file);
 
-    qsort(id_array, index, sizeof(int64_t), ascending_order);
+    qsort(id_array, index - 1, sizeof(int64_t), ascending_order);
     size_t count_unique = CountUnique(id_array, index);
-    uint64_t* unique_ids = calloc(count_unique, sizeof(uint64_t));
-    uint64_t* id_counts = calloc(count_unique, sizeof(uint64_t));
+    int64_t* unique_ids = calloc(count_unique, sizeof(int64_t));
+    int64_t* id_counts = calloc(count_unique, sizeof(int64_t));
 
     size_t unique_counter = 0;
     unique_ids[unique_counter] = id_array[0];
@@ -55,20 +62,20 @@ int main(int argc, char* argv[])
     }
 
     if (unique_counter < 3) {
-        printf("Expected at least 3 unique IDs. But got less than that: %d\n", unique_counter);
+        printf("Expected at least 3 unique IDs. But got less than that: %llu\n", unique_counter);
         return -1;
     }
-    SortIdArrays(unique_ids, id_counts, unique_counter);
-    printf("Product of 3 most common IDs: %d\n", unique_ids[0] * unique_ids[1] * unique_ids[2]);
+    SortIdArrays(unique_ids, id_counts, unique_counter + 1);
+    printf("Product of 3 most common IDs: %" PRIu64 "\n", unique_ids[0] * unique_ids[1] * unique_ids[2]);
 
     mingw_gettimeofday(&end, NULL);
-    uint64_t elapsed = ((end.tv_sec - start.tv_sec) * 1000000) + (end.tv_usec - start.tv_usec);
-    printf("%d microsec\n", elapsed);
+    int64_t elapsed = ((end.tv_sec - start.tv_sec) * 1000000) + (end.tv_usec - start.tv_usec);
+    printf("%" PRIu64 " microsec\n", elapsed);
 }
 
-void SortIdArrays(uint64_t* unique_ids, uint64_t* counts, size_t array_length) {
+void SortIdArrays(int64_t* unique_ids, int64_t* counts, size_t array_length) {
     while (1) {
-        uint8_t changes = 0;
+        uint64_t changes = 0;
         for (size_t i = 1; i < array_length; i++) {
             if (counts[i - 1] < counts[i]) {
                 int64_t tmp_count = counts[i];
@@ -88,7 +95,7 @@ void SortIdArrays(uint64_t* unique_ids, uint64_t* counts, size_t array_length) {
     }
 }
 
-size_t CountUnique(uint64_t* array, size_t array_length) {
+size_t CountUnique(int64_t* array, size_t array_length) {
     size_t count = 1;
     for (size_t i = 1; i < array_length; i++) {
         if (array[i - 1] != array[i]) {
