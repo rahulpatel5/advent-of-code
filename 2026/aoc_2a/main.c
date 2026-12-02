@@ -37,7 +37,6 @@ int main(int argc, char* argv[])
         previous_position = current_position;
         current_position = GetLetterOrder(c);
         distance += GetDistanceMoved(previous_position, current_position);
-        c++;
     }
     fclose(file);
 
