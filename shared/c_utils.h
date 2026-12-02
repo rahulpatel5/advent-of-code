@@ -15,6 +15,18 @@ int64_t GetNumber(char* input, uint64_t base) {
     return number;
 }
 
+size_t CountLines(FILE* file) {
+    size_t count_lines = 0;
+    char c;
+    while ((c = fgetc(file)) != EOF) {
+        if (c == '\n') {
+            count_lines++;
+        }
+    }
+    rewind(file);
+    return count_lines;
+}
+
 // to use with qsort
 int ascending_order(const void* value1, const void* value2) {
     int a = *((int*)value1);
