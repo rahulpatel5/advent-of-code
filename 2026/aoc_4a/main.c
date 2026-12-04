@@ -129,6 +129,7 @@ uint64_t FindMinimum(char* barcode_char, size_t barcode_length, int8_t unique_co
                 continue;
             } else if (barcode_int[k] != repeating_pattern[k % i]) {
                 pattern_works = 0;
+                break;
             }
         }
         if (pattern_works > 0) {
