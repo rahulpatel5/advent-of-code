@@ -5,12 +5,14 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+const int64_t utils_ERROR = -999999;
+
 int64_t GetNumber(char* input, uint64_t base) {
     char* endptr;
     int64_t number = strtoll(input, &endptr, base);
     if (*endptr) {
         printf("Got a non-numeric character: %s\n", endptr);
-        return -999999;
+        return utils_ERROR;
     }
     return number;
 }
