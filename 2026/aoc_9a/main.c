@@ -240,6 +240,6 @@ int64_t TimeToPrintBoard(char** board, int64_t line_count, int64_t line_length) 
 
 void VisualiseBoard(char*** board, int64_t line_count) {
     for (int64_t i = 0; i < line_count; i++) {
-        printf("%s\n", board[i]);
+        printf("%s\n", (*board)[i]);
     }
 }
