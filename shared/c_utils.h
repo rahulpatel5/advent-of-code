@@ -53,4 +53,14 @@ int descending_order(const void* value1, const void* value2) {
     }
 }
 
+// frees array where memory has been manually assigned for each char* element
+void FreeCharArray(char** arr, size_t length) {
+    for (size_t i = 0; i < length; i++) {
+        free(arr[i]);
+        arr[i] = NULL;
+    }
+    free(arr);
+    arr = NULL;
+}
+
 #endif // C_UTILS_H
