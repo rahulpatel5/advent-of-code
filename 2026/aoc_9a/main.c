@@ -22,6 +22,10 @@ only need to check 1 position away since we're looking for guaranteed positions
 if I add obstructions around the whole outside of the board
 then I don't need to check for out of bounds separately
 nope, that involves mutating a string. Better to add an out of bounds check
+
+things I learned:
+    check that coordinates are going in a consistent direction!!
+    if logic isn't working, chuck it and try again
 */
 
 #define DIRECTIONS 4
@@ -36,8 +40,6 @@ const int64_t g_CARDINALS[DIRECTIONS][2] = {
 };
 const char g_CHAR_ERROR = -1;
 const int64_t g_JOIN_ERROR = -2;
-const size_t g_MAX_CHARS = 6;
-const char* g_CHARACTERS = "|-F7LJ";
 
 void AddLineToBoard(char*** board, int64_t* line_count, int64_t line_length, char* buffer);
 void DeduceTraces(char*** board, int64_t line_count, int64_t line_length);
